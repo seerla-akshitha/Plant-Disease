@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+Supplement Market
+{% endblock pagetitle %}
+
+{% block body %}
+
+<br>
+<div class="row mb-5 text-center text-white">
+    <div class="col-lg-10 mx-auto">
+        <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);"><b>🛒Supplements🛒</b></h1>
+        <p class="lead" style="font-weight: 500;color: black;">Buy Supplements & Fertilizer at one place</p>
+    </div>
+</div>
+<div class="row p-3">
+    {% for index in range(0,supplement_name | length) %}
+    {% if index != 4 %}
+    <div class="col">
+        <div class=" p-5 bg-white shadow rounded-lg" style="height: 95%;">
+        <center>
+            {% if  index==3 or index==5 or index==7 or index==11 or index==15 or index==18 or index==20 or
+            index==23 or
+            index==24 or index==25 or index==28 or index==38 %}
+            <h5>Fertilizer<b style="color: green;"> (Healthy):</b></h5>
+            {% else %}
+            <h5>Supplements<b style="color: red;"> (Diseased):</b></h5>
+            {% endif %}
+            <br>
+            {% set custom_images = {2: 'static/uploads/2apple.jpg', 
+                        10: 'static/uploads/10corn.jpg', 
+                        13: 'static/uploads/13grape.jpg', 
+                        17: 'static/uploads/17early.jpg',
+                        30: 'static/uploads/30late.jpg', 
+                        31: 'static/uploads/33septoria.jpg',
+                        33: 'static/uploads/34spider.jpg', 
+                        34: 'static/uploads/default.jpg',
+                        5: 'static/uploads/f1.jpg', 
+                        11: 'static/uploads/f2.jpg',
+                        18: 'static/uploads/f3.jpg', 
+                        20: 'static/uploads/f1.jpg',
+                        25: 'static/uploads/f2.jpg', 
+                        38: 'static/uploads/f3.jpg'} %}
+
+<img src="{% if index in custom_images %}{{ custom_images[index] }}{% else %}{{ supplement_image[index] }}{% endif %}" width="200" height="250">
+
+            
+
+
+            <br>
+            <br>
+            <h6>For {{disease[index]}}</h6>
+            <p>{{supplement_name[index]}}</p>
+
+            <a target="_blank" href={{buy[index]}}><button type="button" class="btn btn-success"
+                    style="background-color: #05380b;">Buy Product</button></a>
+        </center>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+</div>
+{% endblock body %}
